@@ -224,12 +224,12 @@ window.ORH_DATA = {
   ],
 
   mbqipDeadlines: [
-    { date: 'Jan 6, 2027',  period: 'Q3 2026', platform: 'CMS HQR / Vendor', measure: 'HCAHPS Patient Experience Surveys', priority: 'High' },
-    { date: 'Jan 20, 2027', period: 'Q4 2026', platform: 'FL Flex Portal',   measure: 'Quarterly PDSA Improvement Summary', priority: 'Normal' },
-    { date: 'Jan 31, 2027', period: 'Q4 2026', platform: 'FL EDTC Portal',   measure: 'Emergency Dept. Transfer Comm. (EDTC)', priority: 'High' },
-    { date: 'Jan 31, 2027', period: 'CY 2026', platform: 'CDC NHSN',         measure: 'Antibiotic Stewardship Annual Survey', priority: 'High' },
-    { date: 'Feb 15, 2027', period: 'Q3 2026', platform: 'CMS HQR / CART',   measure: 'OP-18b & OP-22 Outpatient Chart Data', priority: 'High' },
-    { date: 'May 15, 2027', period: 'CY 2026', platform: 'CDC NHSN',         measure: 'HCP Influenza Vaccination Summary', priority: 'Normal' }
+    { date: 'Jan 6, 2027', period: 'Q3 2026', platform: 'CMS HQR / Vendor', measure: 'HCAHPS Patient Experience Surveys', priority: 'High' },
+    { date: 'Jan 20, 2027', period: 'Q4 2026', platform: 'FL Flex Portal', measure: 'Quarterly PDSA Improvement Summary', priority: 'Normal' },
+    { date: 'Jan 31, 2027', period: 'Q4 2026', platform: 'FL EDTC Portal', measure: 'Emergency Dept. Transfer Comm. (EDTC)', priority: 'High' },
+    { date: 'Jan 31, 2027', period: 'CY 2026', platform: 'CDC NHSN', measure: 'Antibiotic Stewardship Annual Survey', priority: 'High' },
+    { date: 'Feb 15, 2027', period: 'Q3 2026', platform: 'CMS HQR / CART', measure: 'OP-18b & OP-22 Outpatient Chart Data', priority: 'High' },
+    { date: 'May 15, 2027', period: 'CY 2026', platform: 'CDC NHSN', measure: 'HCP Influenza Vaccination Summary', priority: 'Normal' }
   ],
 
   /* ------------------------------------------------------------------------
@@ -331,6 +331,59 @@ window.ORH_DATA = {
       thumbClass: 'video-thumb--purple',
       description: 'Answers to common hospital HR questions about HPSA scoring, waiver application windows, and clinician onboarding.',
       url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL_FL_ORH_RURAL_HEALTH_DEMO_2026'
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     OUR TEAM (Office of Rural Health Leadership & Coordinators)
+     Replace `photoUrl` with a real image path (e.g., "images/team-name.jpg")
+     to swap out the placeholder portrait.
+     ------------------------------------------------------------------------ */
+  teamMembers: [
+    {
+      name: 'Kayleen Pafford',
+      role: 'Office of Rural Health Director',
+      email: 'kayleen.pafford@example-flhealth.gov',
+      initials: 'ER',
+      accent: 'navy',
+      photoUrl: '',
+      bio: 'Leads statewide rural health strategy, legislative coordination, and oversight of Florida’s Flex, SHIP, and SORH programs.'
+    },
+    {
+      name: 'Sydney Knox',
+      role: 'Flex Coordinator',
+      email: 'sydney.knox@example-flhealth.gov',
+      initials: 'DH',
+      accent: 'orange',
+      photoUrl: '',
+      bio: 'Coordinates Medicare Rural Hospital Flexibility (Flex) activities, CAH quality initiatives, and subrecipient grant execution.'
+    },
+    {
+      name: 'Kendall Henry',
+      role: 'Flex Analyst',
+      email: 'kendall.henry@example-flhealth.gov',
+      initials: 'KH',
+      accent: 'purple',
+      photoUrl: '',
+      bio: 'Manages MBQIP performance analytics, Qlik Sense dashboards, and statewide rural health data reporting.'
+    },
+    {
+      name: 'Savannah Hughes',
+      role: 'SHIP & SORH Coordinator',
+      email: 'savannah.hughes@example-flhealth.gov',
+      initials: 'SH',
+      accent: 'teal',
+      photoUrl: '',
+      bio: 'Administers the Small Rural Hospital Improvement Program (SHIP) and State Office of Rural Health (SORH) grant deliverables.'
+    },
+    {
+      name: 'Raihanna N Abdur-Rahman',
+      role: 'Rural Section Coordinator',
+      email: 'raihanna.abdurrahman@example-flhealth.gov',
+      initials: 'RA',
+      accent: 'green',
+      photoUrl: '',
+      bio: 'Coordinates rural section operations, technical assistance outreach, and stakeholder partnerships across Florida’s RAOs.'
     }
   ],
 

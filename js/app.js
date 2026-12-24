@@ -69,12 +69,118 @@
     document.getElementById('modal-backdrop').classList.remove('is-open');
   }
 
+  let heroSlideTimer = null;
+  function stopHeroSlider() {
+    if (heroSlideTimer) {
+      clearInterval(heroSlideTimer);
+      heroSlideTimer = null;
+    }
+  }
+
   function setHero({ breadcrumbs, title, subtitle, actionsHtml = '' }) {
+    stopHeroSlider();
     document.getElementById('hero-breadcrumbs').innerHTML = breadcrumbs;
-    document.getElementById('hero-title').textContent = title;
-    document.getElementById('hero-subtitle').textContent = subtitle;
-    document.getElementById('hero-actions').innerHTML = actionsHtml;
+    const heroFlex = document.querySelector('.hero-flex');
+    heroFlex.innerHTML = `
+      <div>
+        <h1 class="hero-title font-condensed" id="hero-title">${escapeHtml(title)}</h1>
+        <p class="hero-subtitle" id="hero-subtitle">${escapeHtml(subtitle)}</p>
+      </div>
+      <div class="hero-actions" id="hero-actions">${actionsHtml}</div>
+    `;
     document.title = `${title} — Florida Department of Health`;
+  }
+
+  function setHeroSlider(slides) {
+    stopHeroSlider();
+    document.getElementById('hero-breadcrumbs').innerHTML = `<a href="#home">Home</a> / <span>Rural Health</span>`;
+    document.title = 'Rural Health — Florida Department of Health';
+
+    const heroFlex = document.querySelector('.hero-flex');
+    heroFlex.innerHTML = `
+      <div class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Rural Health Highlights">
+        <div class="hero-slider__track" id="hero-slider-track">
+          ${slides.map((s) => `
+            <div class="hero-slide" role="group" aria-roledescription="slide">
+              <div class="hero-slide__eyebrow">${escapeHtml(s.eyebrow)}</div>
+              <h1 class="hero-slide__title font-condensed">${escapeHtml(s.title)}</h1>
+              <p class="hero-subtitle">${escapeHtml(s.subtitle)}</p>
+              <a href="${s.href}" class="hero-slide__link">${escapeHtml(s.cta)} &rarr;</a>
+            </div>
+          `).join('')}
+        </div>
+        <div class="hero-slider__controls">
+          <div class="hero-slider__dots" id="hero-slider-dots" role="tablist" aria-label="Slide selector">
+            ${slides.map((s, i) => `
+              <button type="button" class="hero-dot ${i === 0 ? 'is-active' : ''}" data-slide="${i}" aria-label="Show slide ${i + 1}: ${escapeHtml(s.title)}"></button>
+            `).join('')}
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="hero-slider__progress" aria-hidden="true"><div class="hero-slider__bar" id="hero-slider-bar"></div></div>
+            <div class="hero-slider__arrows">
+              <button type="button" class="hero-arrow" id="hero-prev" aria-label="Previous slide">&#8249;</button>
+              <button type="button" class="hero-arrow" id="hero-next" aria-label="Next slide">&#8250;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    let idx = 0;
+    const total = slides.length;
+    const track = document.getElementById('hero-slider-track');
+    const dots = document.querySelectorAll('#hero-slider-dots .hero-dot');
+    const bar = document.getElementById('hero-slider-bar');
+    const slider = document.getElementById('hero-slider');
+    const INTERVAL = 5000;
+
+    function resetProgress() {
+      if (!bar) return;
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      void bar.offsetWidth;
+      bar.style.transition = `width ${INTERVAL}ms linear`;
+      bar.style.width = '100%';
+    }
+
+    function goTo(newIdx) {
+      idx = (newIdx + total) % total;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      resetProgress();
+    }
+
+    function startTimer() {
+      stopHeroSlider();
+      resetProgress();
+      heroSlideTimer = setInterval(() => goTo(idx + 1), INTERVAL);
+    }
+
+    dots.forEach((d) => {
+      d.addEventListener('click', () => {
+        goTo(Number(d.getAttribute('data-slide')));
+        startTimer();
+      });
+    });
+
+    document.getElementById('hero-prev').addEventListener('click', () => {
+      goTo(idx - 1);
+      startTimer();
+    });
+    document.getElementById('hero-next').addEventListener('click', () => {
+      goTo(idx + 1);
+      startTimer();
+    });
+
+    slider.addEventListener('mouseenter', () => {
+      stopHeroSlider();
+      if (bar) {
+        bar.style.transition = 'none';
+      }
+    });
+    slider.addEventListener('mouseleave', startTimer);
+
+    startTimer();
   }
 
   function updateActiveNav(routeKey) {
@@ -93,15 +199,8 @@
      POPULATE CAH DROPDOWNS (Header Utility, Primary Dropdown, Mobile Drawer)
      ======================================================================== */
   function populateCahMenus() {
-    const quickSelect = document.getElementById('quick-cah-select');
     const ddList = document.getElementById('cah-dropdown-list');
     const mobileList = document.getElementById('mobile-cah-list');
-
-    quickSelect.innerHTML = '<option value="">Critical Access Hospitals (10)</option>' +
-      DATA.cahs.map((c) => {
-        const mark = isCahUnlocked(c.slug) ? ' [Unlocked]' : '';
-        return `<option value="${c.slug}">${escapeHtml(c.shortName)} (${escapeHtml(c.county)})${mark}</option>`;
-      }).join('');
 
     const linksHtml = DATA.cahs.map((c) => {
       const unlocked = isCahUnlocked(c.slug);
@@ -126,15 +225,64 @@
      ROUTE 1: HOME OVERVIEW
      ======================================================================== */
   function renderHome(container) {
-    setHero({
-      breadcrumbs: `<a href="#home">Home</a> / <a href="#home">Community &amp; Environmental Public Health</a> / <span>Rural Health</span>`,
-      title: 'Rural Health',
-      subtitle: 'The Florida Office of Rural Health coordinates statewide initiatives, MBQIP quality platforms, workforce support, analytics dashboards, and technical assistance for Florida’s rural communities and Critical Access Hospitals.',
-      actionsHtml: `
-        <a href="#cah/calhoun-liberty" class="btn btn--primary">Access CAH Portal</a>
-        <a href="#submit" class="btn btn--outline-light">Request Assistance</a>
-      `
-    });
+    setHeroSlider([
+      {
+        eyebrow: 'Overview • Florida Office of Rural Health',
+        title: 'Rural Health',
+        subtitle: 'The Florida Office of Rural Health coordinates statewide initiatives, MBQIP quality platforms, workforce support, analytics dashboards, and technical assistance for Florida’s rural communities and Critical Access Hospitals.',
+        cta: 'Explore All Resources',
+        href: '#resources'
+      },
+      {
+        eyebrow: 'Quality Improvement • Flex Program',
+        title: 'MBQIP Platforms',
+        subtitle: 'Centralized access to CMS HQR, CDC NHSN, CMS CART, EDTC, HCAHPS, and Flex Monitoring reports — complete with upcoming CY 2026–2027 submission deadlines.',
+        cta: 'Open MBQIP Hub',
+        href: '#mbqip'
+      },
+      {
+        eyebrow: 'Data & Analytics • Qlik Sense',
+        title: 'Interactive Dashboards',
+        subtitle: 'Filter EDTC transfer communication, HCAHPS patient experience, ED throughput, and financial health across Panhandle, North Central, and South Central regions.',
+        cta: 'Launch Dashboards',
+        href: '#dashboards'
+      },
+      {
+        eyebrow: 'Training Series • Unlisted YouTube',
+        title: 'Training Playlist',
+        subtitle: 'Watch recorded webinars covering MBQIP measure updates, Qlik filtering tutorials, NHSN antibiotic stewardship, and FY 2027 Flex grant workshops.',
+        cta: 'Watch 8 Videos',
+        href: '#videos'
+      },
+      {
+        eyebrow: 'Connect • Statewide Network',
+        title: 'Personnel Directory',
+        subtitle: 'Quickly search and contact Office of Rural Health staff, Flex quality consultants, CAH quality directors, regional health planners, and clinic leaders.',
+        cta: 'Search Directory',
+        href: '#directory'
+      },
+      {
+        eyebrow: 'Monthly Updates • Dec 2026 Issue',
+        title: 'Monthly Newsletters',
+        subtitle: 'Read the latest Q4 MBQIP deadline reminders, statewide quality milestones, FY 2027 Flex updates, and browse the complete 2026 newsletter archive.',
+        cta: 'Read Latest Issue',
+        href: '#newsletters'
+      },
+      {
+        eyebrow: 'Secure Access • 10 Facilities',
+        title: 'CAH Private Portals',
+        subtitle: 'Each participating Critical Access Hospital has an individual password-protected page featuring its own quality scores, deadlines, trend chart, and documents.',
+        cta: 'Open CAH Portal',
+        href: '#cah/calhoun-liberty'
+      },
+      {
+        eyebrow: 'Support & Feedback',
+        title: 'Request Technical Assistance',
+        subtitle: 'Submit information requests, MBQIP or grant questions, or share rural health concerns directly with our team and receive an instant tracking ticket.',
+        cta: 'Open Submission Form',
+        href: '#submit'
+      }
+    ]);
 
     container.innerHTML = `
       <div class="stats-grid">
@@ -226,6 +374,37 @@
           ${quickTile('#newsletters', 'Monthly Newsletters', 'Read the December 2026 issue and browse archived monthly ORH updates.', 'Read Updates')}
           ${quickTile('#dashboards', 'Interactive Dashboards', 'Qlik-style rural health analytics with cross-filtering and CSV export.', 'Open Analytics')}
           ${quickTile('#cah/calhoun-liberty', '10 CAH Login Portals', 'Password-protected hospital workspaces isolating each CAH’s own data.', 'Select Hospital')}
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title font-condensed">Our Team</h2>
+            <p class="section-lead">Meet the Office of Rural Health leadership and program coordinators supporting Florida’s rural communities.</p>
+          </div>
+          <a href="#directory" class="btn btn--outline btn--sm">Full Personnel Directory &rarr;</a>
+        </div>
+        <div class="team-grid">
+          ${DATA.teamMembers.map((m) => `
+            <article class="team-card team-card--${m.accent}">
+              <div class="team-photo">
+                ${m.photoUrl
+                  ? `<img src="${escapeHtml(m.photoUrl)}" alt="${escapeHtml(m.name)} — ${escapeHtml(m.role)}">`
+                  : `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.45;" aria-hidden="true">
+                       <circle cx="12" cy="8" r="4"></circle>
+                       <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path>
+                     </svg>
+                     <span class="team-photo__badge">Photo Placeholder</span>`}
+              </div>
+              <div class="team-card__body">
+                <h3 class="team-card__name">${escapeHtml(m.name)}</h3>
+                <div class="team-card__role">${escapeHtml(m.role)}</div>
+                <p class="team-card__bio">${escapeHtml(m.bio)}</p>
+                <a href="mailto:${escapeHtml(m.email)}" class="team-card__email">${escapeHtml(m.email)}</a>
+              </div>
+            </article>
+          `).join('')}
         </div>
       </div>
 
@@ -1321,13 +1500,6 @@
       if (!ddItem.contains(e.target)) {
         ddItem.classList.remove('is-open');
         ddBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    // Quick Utility Select -> Jump to CAH Portal
-    document.getElementById('quick-cah-select').addEventListener('change', (e) => {
-      if (e.target.value) {
-        window.location.hash = `#cah/${e.target.value}`;
       }
     });
 

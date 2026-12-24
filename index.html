@@ -1,80 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rakesh Duggempudi Portfolio</title>
-  <style>
-    /* Basic reset */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      font-family: Arial, sans-serif;
-      background: #f9f9f9;
-      color: #333;
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 0 15px;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 2px solid #2c3e50;
-      margin-bottom: 40px;
-    }
-    /* Logo container */
-    .logo {
-      margin-right: 20px;
-      cursor: pointer;
-    }
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 20px;
-    }
-    nav a {
-      text-decoration: none;
-      color: #2c3e50;
-      font-weight: bold;
-      font-size: 1rem;
-    }
-    nav a:hover {
-      color: #2980b9;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rural Health — Florida Department of Health</title>
+  <meta name="description" content="Florida Office of Rural Health portal providing rural health resources, MBQIP platforms, training playlists, personnel directory, newsletters, interactive dashboards, and individual CAH login portals.">
+  <!-- Exact font used by floridahealth.gov (Mona Sans variable font) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header>
-    <!-- Inline SVG logo -->
-    <div class="logo" title="RD Logo" aria-label="RD Logo">
-      <svg width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="false">
-        <text x="10" y="70" font-family="Arial, sans-serif" font-size="60" font-weight="bold" fill="#2c3e50">RD</text>
-      </svg>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ====================================================================
+       SITE HEADER — Mirrors floridahealth.gov Multi-Tier Header
+       ==================================================================== -->
+  <header class="site-header">
+    <!-- Top Navy Utility Bar -->
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <div class="utility-left">
+          <div class="utility-select-wrap">
+            <label for="quick-cah-select" class="sr-only">Jump to Critical Access Hospital Portal</label>
+            <select id="quick-cah-select" class="utility-select" aria-label="Jump to Critical Access Hospital Portal">
+              <option value="">Critical Access Hospitals (10)</option>
+            </select>
+            <svg class="utility-select-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <span class="text-sm" style="color:#b7c4d1;">State Office of Rural Health &amp; Flex Program</span>
+        </div>
+
+        <nav aria-label="Utility Navigation" class="flex items-center gap-3">
+          <ul class="utility-links">
+            <li><a href="#directory">Find Personnel</a></li>
+            <li><a href="#newsletters">Monthly Updates</a></li>
+            <li><a href="#dashboards">Qlik Dashboards</a></li>
+          </ul>
+          <a href="#submit" class="utility-badge">Request Assistance</a>
+        </nav>
+      </div>
     </div>
 
-    <!-- Navigation -->
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Me</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <!-- Main White Navigation Bar -->
+    <div class="main-nav-bar">
+      <div class="container main-nav-bar__inner">
+        <a href="#home" class="brand-link" aria-label="Florida Health Office of Rural Health Home">
+          <!-- Custom clean civic emblem honoring DOH visual identity -->
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="48" height="48" rx="10" fill="#112336"/>
+            <path d="M24 8C15.163 8 8 15.163 8 24C8 32.837 15.163 40 24 40C32.837 40 40 32.837 40 24C40 15.163 32.837 8 24 8Z" fill="#00A0AF" fill-opacity="0.22"/>
+            <path d="M24 12V36M12 24H36" stroke="#FFCF01" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="5" fill="#112336" stroke="#f78e1e" stroke-width="2.5"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-text__top">Florida Health</span>
+            <span class="brand-text__main">Office of Rural Health</span>
+            <span class="brand-text__sub">Community &amp; Environmental Public Health</span>
+          </span>
+        </a>
+
+        <!-- Desktop Primary Navigation -->
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <div class="nav-item">
+            <a href="#home" class="nav-link" data-nav="home">Overview</a>
+          </div>
+          <div class="nav-item">
+            <a href="#resources" class="nav-link" data-nav="resources">Resources</a>
+          </div>
+          <div class="nav-item">
+            <a href="#mbqip" class="nav-link" data-nav="mbqip">MBQIP</a>
+          </div>
+          <div class="nav-item">
+            <a href="#videos" class="nav-link" data-nav="videos">Training Videos</a>
+          </div>
+          <div class="nav-item">
+            <a href="#directory" class="nav-link" data-nav="directory">Directory</a>
+          </div>
+          <div class="nav-item">
+            <a href="#newsletters" class="nav-link" data-nav="newsletters">Newsletters</a>
+          </div>
+          <div class="nav-item">
+            <a href="#dashboards" class="nav-link" data-nav="dashboards">Dashboards</a>
+          </div>
+          <div class="nav-item">
+            <a href="#submit" class="nav-link" data-nav="submit">Request TA</a>
+          </div>
+
+          <!-- 10 Individual CAH Login Pages Dropdown -->
+          <div class="nav-item" id="cah-dropdown-item">
+            <button type="button" class="nav-dropdown-btn nav-dropdown-btn--cah" id="cah-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-nav="cah">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              CAH Portals
+              <svg class="nav-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+              </svg>
+            </button>
+            <div class="dropdown-menu" id="cah-dropdown-menu" role="menu" aria-label="Critical Access Hospital Login Portals">
+              <div class="dropdown-header">
+                <div class="dropdown-header__title">10 Individual CAH Login Pages</div>
+                <div class="dropdown-header__sub">Select your hospital. Each page requires its own password.</div>
+              </div>
+              <div id="cah-dropdown-list"></div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu Trigger -->
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <!-- Sample home section -->
-  <section id="home">
-    <h1>Hello, I’m Rakesh Duggempudi</h1>
-    <p>Data Engineer | Computer Vision Specialist</p>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <strong>Office of Rural Health</strong>
+        <button type="button" class="mobile-drawer__close" id="mobile-drawer-close" aria-label="Close navigation menu">&times;</button>
+      </div>
+      <div class="mobile-drawer__body">
+        <a href="#home" class="mobile-nav-link" data-mobile-nav="home">Overview</a>
+        <a href="#resources" class="mobile-nav-link" data-mobile-nav="resources">Rural Health Resources</a>
+        <a href="#mbqip" class="mobile-nav-link" data-mobile-nav="mbqip">MBQIP Platforms Hub</a>
+        <a href="#videos" class="mobile-nav-link" data-mobile-nav="videos">Training Videos (YouTube)</a>
+        <a href="#directory" class="mobile-nav-link" data-mobile-nav="directory">Personnel Directory</a>
+        <a href="#newsletters" class="mobile-nav-link" data-mobile-nav="newsletters">Monthly Newsletters</a>
+        <a href="#dashboards" class="mobile-nav-link" data-mobile-nav="dashboards">Interactive Dashboards</a>
+        <a href="#submit" class="mobile-nav-link" data-mobile-nav="submit">Request TA / Concerns</a>
+
+        <div class="mobile-cah-group">
+          <div class="dropdown-header__title mb-2">Individual CAH Portals (10)</div>
+          <div id="mobile-cah-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       HERO BANNER — Dynamic per route, mirrors bg-doh-navy + Breadcrumbs
+       ==================================================================== -->
+  <section class="page-hero" aria-label="Page Header">
+    <div class="container page-hero__inner">
+      <nav class="breadcrumbs" id="hero-breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home">Home</a> / <span>Rural Health</span>
+      </nav>
+      <div class="hero-flex">
+        <div>
+          <h1 class="hero-title font-condensed" id="hero-title">Rural Health</h1>
+          <p class="hero-subtitle" id="hero-subtitle">Protecting, promoting, and improving access to high-quality healthcare services across Florida’s rural communities and Critical Access Hospitals.</p>
+        </div>
+        <div class="hero-actions" id="hero-actions"></div>
+      </div>
+    </div>
   </section>
 
-  <!-- More sections can go here -->
+  <!-- ====================================================================
+       MAIN CONTENT — Side Navigation + Dynamic Route View
+       ==================================================================== -->
+  <main id="main-content" class="site-main" role="main">
+    <div class="container">
+      <div class="page-grid">
+        <!-- Left Side Navigation (matches tprt-side-navigation) -->
+        <aside class="side-nav" aria-label="Section Navigation">
+          <div class="side-nav__box">
+            <h2 class="side-nav__heading">Community Health</h2>
+            <ul class="side-nav__list">
+              <li><a href="#home" class="side-nav__link" data-side-nav="home">Rural Health Overview</a></li>
+              <li><a href="#resources" class="side-nav__link" data-side-nav="resources">Resources Library</a></li>
+              <li><a href="#mbqip" class="side-nav__link" data-side-nav="mbqip">MBQIP Platforms</a></li>
+              <li><a href="#videos" class="side-nav__link" data-side-nav="videos">Training Playlist</a></li>
+              <li><a href="#directory" class="side-nav__link" data-side-nav="directory">Personnel Directory</a></li>
+              <li><a href="#newsletters" class="side-nav__link" data-side-nav="newsletters">Monthly Newsletters</a></li>
+              <li><a href="#dashboards" class="side-nav__link" data-side-nav="dashboards">Qlik Dashboards</a></li>
+              <li><a href="#submit" class="side-nav__link" data-side-nav="submit">TA &amp; Feedback Form</a></li>
+            </ul>
+          </div>
 
+          <div class="side-nav__callout">
+            <h4>Need Technical Assistance?</h4>
+            <p>Submit a request for MBQIP support, grant guidance, or share rural health concerns directly with our team.</p>
+            <a href="#submit" class="btn btn--teal btn--sm" style="width:100%;">Open Request Form</a>
+          </div>
+        </aside>
+
+        <!-- Dynamic Content Outlet -->
+        <div id="view-container" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER — Exact bg-doh-navy Multi-Column Architecture
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div>
+        <div class="brand-link" style="pointer-events:none;">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="48" height="48" rx="10" fill="#ffffff" fill-opacity="0.1"/>
+            <path d="M24 12V36M12 24H36" stroke="#FFCF01" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="5" fill="#112336" stroke="#f78e1e" stroke-width="2.5"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-text__top" style="color:#7ED0E0;">Florida Department of Health</span>
+            <span class="brand-text__main" style="color:#ffffff;">Office of Rural Health</span>
+          </span>
+        </div>
+        <p class="footer-mission">
+          Led by the State Surgeon General, the mission of the Florida Department of Health is to protect, promote, and improve the health of all people in Florida through integrated state, county, and community efforts.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Rural Health Programs</h3>
+        <ul class="footer-links">
+          <li><a href="#resources">Rural Health Resources</a></li>
+          <li><a href="#mbqip">MBQIP Platforms Hub</a></li>
+          <li><a href="#videos">Unlisted YouTube Playlist</a></li>
+          <li><a href="#dashboards">Interactive Qlik Dashboards</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Connect &amp; Updates</h3>
+        <ul class="footer-links">
+          <li><a href="#directory">Personnel Directory</a></li>
+          <li><a href="#newsletters">Monthly Newsletters</a></li>
+          <li><a href="#submit">Request Information / TA</a></li>
+          <li><a href="#cah/calhoun-liberty">CAH Private Portals (10)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Office Contact (Mock)</h3>
+        <ul class="footer-links" style="color:#dbe4ed;font-size:0.9rem;">
+          <li>4052 Bald Cypress Way, Bin C-15</li>
+          <li>Tallahassee, FL 32399</li>
+          <li><a href="tel:8505550100">(850) 555-0100</a></li>
+          <li><a href="#submit">Submit a Portal Inquiry</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom__inner">
+        <div>&copy; 2026 Florida Office of Rural Health Portal (Demonstration Mockup). Designed using floridahealth.gov visual tokens.</div>
+        <div class="footer-legal">
+          <a href="#home">Accessibility (ADA)</a>
+          <a href="#home">Privacy Notice</a>
+          <a href="#home">Public Records</a>
+          <a href="#submit">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Modal Dialog -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modal-title">Details</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
